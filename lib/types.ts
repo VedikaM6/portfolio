@@ -44,6 +44,12 @@ export interface Education {
   dates: string;
 }
 
+export interface Learning {
+  title: string;
+  provider: string;
+  dates: string;
+}
+
 export interface ResumeData {
   basics: Basics;
   experience: Experience[];
@@ -51,6 +57,7 @@ export interface ResumeData {
   projects: Project[];
   skills: Skills;
   education: Education[];
+  learning: Learning[];
   certifications: string[];
   awards: string[];
   extra: string[];

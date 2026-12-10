@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Building2, GraduationCap, Award } from "lucide-react";
+import { ChevronDown, Building2, GraduationCap, Award, BarChart3 } from "lucide-react";
 import { getTimelineItems, type TimelineItem, type TimelineExperience } from "@/lib/timeline";
 
 const TYPE_CONFIG = {
@@ -43,6 +43,19 @@ const TYPE_CONFIG = {
       iconBg: "bg-amber-500/20 text-amber-600 dark:text-amber-400",
       badge: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
       bullet: "before:text-amber-500",
+    },
+  },
+  learning: {
+    label: "Learning",
+    icon: BarChart3,
+    color: "teal",
+    classes: {
+      node: "border-teal-500 bg-teal-500 shadow-teal-500/30",
+      nodeRing: "ring-teal-500/40",
+      card: "border-l-4 border-teal-500 dark:border-teal-500",
+      iconBg: "bg-teal-500/20 text-teal-600 dark:text-teal-400",
+      badge: "bg-teal-500/15 text-teal-700 dark:text-teal-300",
+      bullet: "before:text-teal-500",
     },
   },
 } as const;
@@ -173,6 +186,23 @@ function TimelineCard({
           </div>
         </div>
       )}
+      {item.type === "learning" && (
+        <div className="flex items-center gap-3 p-4 text-left sm:p-5">
+          <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${config.classes.iconBg}`}>
+            <Icon className="h-5 w-5" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-semibold text-[var(--fg)]">{item.title}</h3>
+              <span className={`rounded-lg px-2 py-0.5 text-[10px] font-medium ${config.classes.badge}`}>
+                In progress
+              </span>
+            </div>
+            <p className="text-sm text-slate-600 dark:text-slate-400">{item.provider} course</p>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-500">{item.dates}</p>
+          </div>
+        </div>
+      )}
     </motion.div>
   );
 
@@ -222,7 +252,7 @@ export function CombinedTimeline() {
           viewport={{ once: true }}
           transition={{ duration: 0.2, delay: 0.08 }}
         >
-          {(["experience", "education", "certification"] as const).map((type) => {
+          {(["experience", "education", "certification", "learning"] as const).map((type) => {
             const c = TYPE_CONFIG[type];
             const Icon = c.icon;
             return (
@@ -254,7 +284,7 @@ export function CombinedTimeline() {
 
           <div className="space-y-6 md:space-y-10">
             {items.map((item, index) => {
-              const isLeft = index % 2 === 0;
+              const isLeft = index % 2 === 1;
               const config = TYPE_CONFIG[item.type];
 
               return (

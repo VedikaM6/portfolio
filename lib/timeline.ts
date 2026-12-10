@@ -1,7 +1,7 @@
-import type { Experience, Education } from "./types";
+import type { Experience, Education, Learning } from "./types";
 import { resumeData } from "./data";
 
-export type TimelineItemType = "experience" | "education" | "certification";
+export type TimelineItemType = "experience" | "education" | "certification" | "learning";
 
 export interface TimelineItemBase {
   id: string;
@@ -29,7 +29,13 @@ export interface TimelineCertification extends TimelineItemBase {
   name: string;
 }
 
-export type TimelineItem = TimelineExperience | TimelineEducation | TimelineCertification;
+export interface TimelineLearning extends TimelineItemBase {
+  type: "learning";
+  title: string;
+  provider: string;
+}
+
+export type TimelineItem = TimelineExperience | TimelineEducation | TimelineCertification | TimelineLearning;
 
 const MONTHS: Record<string, number> = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
 
@@ -68,6 +74,17 @@ export function getTimelineItems(): TimelineItem[] {
     });
   });
 
+  resumeData.learning.forEach((course: Learning, i) => {
+    items.push({
+      id: `learn-${i}-${course.title}`,
+      type: "learning",
+      title: course.title,
+      provider: course.provider,
+      dates: course.dates,
+      sortOrder: completionSortKey(course.dates),
+    });
+  });
+
   resumeData.education.forEach((edu: Education, i) => {
     items.push({
       id: `edu-${i}-${edu.institution}`,
@@ -88,7 +105,7 @@ export function getTimelineItems(): TimelineItem[] {
       type: "certification",
       name,
       dates: "Certified",
-      sortOrder: excogitateSort - 1 - i, // so order: HachiAI, Excogitate, Certs, York, Emailgistics, Sheridan
+      sortOrder: excogitateSort - 1 - i, // so order: Power BI, Ministry, HachiAI, Excogitate, Certs, York, Emailgistics, Sheridan
     });
   });
 

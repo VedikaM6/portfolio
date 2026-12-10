@@ -13,9 +13,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Vedika Maheshwari | AI Engineer & Cybersecurity Professional",
+  title: "Vedika Maheshwari | Technology & Public Service Professional",
   description:
-    "AI Engineer and Cybersecurity Professional building agentic AI systems, LLM pipelines, and secure software.",
+    "Technology professional with a background in AI engineering, software development, and cybersecurity, now applying that experience in the Ontario Public Service.",
   icons: {
     icon: "/icon.svg",
   },

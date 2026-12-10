@@ -3,9 +3,9 @@ import type { ResumeData } from "./types";
 export const resumeData: ResumeData = {
   basics: {
     name: "Vedika Maheshwari",
-    title: "AI Engineer & Cybersecurity Professional | Agentic Systems · LLM Pipelines · Secure Software Design",
+    title: "Technology & Public Service Professional | Data · AI Systems · Secure Software · Program Delivery",
     summary:
-      "AI Engineer and Cybersecurity Professional with hands on experience building agentic AI systems, AI workflow orchestration, and production ready platforms. Strong foundation in software engineering, secure system design, and IT infrastructure, enabling delivery of scalable, reliable solutions in cross functional environments.",
+      "Technology professional with a background in AI engineering, software development, and cybersecurity, now applying that experience in the Ontario Public Service. I turn data and technical systems into practical solutions for programs and the people they serve.",
     location: "Canada",
     email: "vmah860@gmail.com",
     phone: "647 802 0091",
@@ -16,9 +16,31 @@ export const resumeData: ResumeData = {
   },
   experience: [
     {
+      company: "Ministry of Ontario",
+      role: "Program Support Clerk",
+      dates: "Jun 2026 – Nov 2026",
+      highlightSkills: [
+        "Event Coordination",
+        "Excel",
+        "Data Analysis",
+        "CMS",
+        "Documentation",
+        "Program Administration",
+        "Logistics",
+      ],
+      bullets: [
+        "Planned and delivered 17 of 31 province-wide Volunteer Service Award ceremonies, coordinating setup, schedules, logistics and MPP attendance for audiences of 40 to over 250 recipients.",
+        "Built an Excel analysis of invitation data that guided the decision on whether to hold an additional Toronto ceremony.",
+        "Managed up to four concurrent recognition programs with overlapping deadlines, coordinating nomination intake and ceremony planning.",
+        "Maintained and reviewed nomination records in the program's CMS, checking data quality and completeness against program requirements.",
+        "Created standard operating procedures for recurring program tasks, reducing onboarding time for new team members.",
+        "Adapted ceremony plans quickly in response to last-minute changes, keeping events on schedule.",
+      ],
+    },
+    {
       company: "HachiAI",
       role: "AI Engineer",
-      dates: "Aug 2025 – Present",
+      dates: "Aug 2025 – Mar 2026",
       highlightSkills: ["Agentic AI", "LLM Pipelines", "MCP", "NLP", "Python", "APIs", "Prompt Engineering", "Documentation"],
       bullets: [
         "Served as founding engineer, leading initial platform setup and authoring technical documentation that cut internal onboarding time by 70%.",
@@ -126,6 +148,13 @@ export const resumeData: ResumeData = {
       "Wireshark & Nmap",
     ],
   },
+  learning: [
+    {
+      title: "Power BI",
+      provider: "Microsoft",
+      dates: "Nov 2026 – Present",
+    },
+  ],
   education: [
     { institution: "York University", degree: "B.A. in Computer Security", dates: "Sep 2020 – May 2024" },
     {
